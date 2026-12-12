@@ -12,7 +12,7 @@ export class ApiError extends Error {
 export async function apiFetch(path, { method = "GET", body } = {}) {
   let res;
   try {
-    res = await fetch(path, {
+    res = await fetch(`${import.meta.env.VITE_API_ORIGIN || ""}${path}`, {
       method,
       credentials: "include",
       headers: body !== undefined ? { "Content-Type": "application/json" } : undefined,
