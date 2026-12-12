@@ -1,79 +1,120 @@
-# Coding Squad 🚀
+# Coding Squad
 
-Desktop-first web application for small competitive programming and interview preparation teams (2 to 7 friends) to track progress across LeetCode, Codeforces, GitHub, and CodeChef, conduct post-contest meetings, and collaborate.
+A desktop-first web app for small teams of friends preparing for coding interviews. Everyone links their coding profiles, and the team tracks progress, takes part in weekly LeetCode contests, solves the daily problem together and helps each other with doubts.
 
----
+## Features
 
-## 🌟 Feature Tour & Step Implementation Walkthrough
+- **Google login** with a first-time profile setup (name, photo, year, branch, LeetCode username, LinkedIn, and optional Codeforces, CodeChef and GitHub)
+- **Teams** with an 8-character invite code and a `/join/CODE` invite link; the admin can regenerate the code and remove members
+- **Dashboard** with summary cards, member cards (solved split, rating, streak), rating comparison chart, topic strength, activity heatmap, activity feed, top-3 preview and open doubts
+- **Contests** for LeetCode weekly and biweekly contests: calendar, RSVP, your last contest, team post-mortems and a comparison table
+- **POTD** (LeetCode) with spoiler protection enforced on the server: mark solved, write your approach, then see the team's approaches
+- **Doubts** with tags, filters, "ask a specific person", linked doubts and a top solvers board
+- **Leaderboard** with three views (Contest, Questions solved, Doubts), graphs and a member comparison section
+- **Meetings** and mock interviews with Google Calendar and Google Meet links, `.ics` export and team notes
+- **My Space** with a revision list, personal notes and meeting notes
+- **Settings** for profile, notifications, privacy, connected accounts, team and account
+- **Notifications** by email and in-app, with background jobs for platform data refresh and the weekly summary
+- Light and dark theme, loading skeletons and empty states on every page
 
-| Feature / Step | Built & Tested | Description |
-| :--- | :---: | :--- |
-| **1. Project Setup & Monorepo** | ✅ | Two-folder architecture (`client/` and `server/`), root concurrently script, environment configs, ESLint. |
-| **2. Auth & JWT Sessions** | ✅ | Google OAuth 2.0 verification with fallback 1-Click Dev Switcher for immediate testing; HTTP-only cookie sessions; dark/light theme sync. |
-| **3. Onboarding & Profiles** | ✅ | Profile setup with mandatory LeetCode handle, Codeforces, GitHub, and LinkedIn links; privacy visibility toggles. |
-| **4. Team Management** | ✅ | Unambiguous 8-character invite code generation (`nanoid` without 0/O/1/I/l), invite link `/join/:code`, 7-member hard limit, admin controls. |
-| **5. Platform Data Layer** | ✅ | GraphQL/REST integration for LeetCode, Codeforces, and GitHub with time-series snapshots, rate-limit protection, and manual cooldown refresh. |
-| **6. Desktop Dashboard** | ✅ | Row 1 (4 stat cards), Row 2 (Member cards with ratings, easy/medium/hard split, streak, today's POTD status, leave badge), Row 3 (Rating comparison line chart & topic strength), Row 4 (Recent doubts & top-3 preview). |
-| **7. Contests & RSVP** | ✅ | Consolidated calendar for upcoming LeetCode, Codeforces, and CodeChef contests with "Coming", "Maybe", "Skip" RSVP coordination. |
-| **8. POTD Spoiler Protection** | ✅ | **Enforced strictly on the server**: (1) Mark solved (yes/no), (2) Write approach, (3) Unlock team solutions and syntax-highlighted code with 1-click copy. Unsolved problems auto-add to Revision List. |
-| **9. Doubts & Helper Marketplace** | ✅ | Tagged doubt discussions (DP, Graphs, Trees, Arrays), answer acceptance, and **Doubt Marketplace** algorithm matching questions with the highest-ranked squad expert in that topic. |
-| **10. Post-Mortems & Revision** | ✅ | Contest post-mortems ("What went well", "Where got stuck", "Practice plan") and personal revision list with completion toggles. |
-| **11. Leaderboard & Goals** | ✅ | Weekly IST scoring (Sunday 23:59 cutoff), weighted by active days (so approved leave does not penalize members), tie-break logic, and personal weekly goal targets. |
-| **12. Leave & Freeze System** | ✅ | Maximum 3 days/month quota, 48-hour deadline, **2/3 peer approval threshold**, written rejection reason, streak freeze, and admin team-wide pause. |
-| **13. Meetings & Google Meets** | ✅ | Create Google Meet sessions right after contests or for mock interviews, .ics file export download, Google Calendar web links, and meeting notes/action items. |
-| **14. Notifications & Badges** | ✅ | Real-time Socket.io alerts for POTD submissions, replies, and in-app notification dropdown. |
-| **15. Penalty Wheel** | ✅ | Playful accountability: off by default until 100% of members consent, server-side random spin calculation (un-gameable by refreshing), canvas/SVG animated wheel physics, confetti, and Wooden Spoon history log. |
-| **16. Seeder & Polish** | ✅ | Full mock squad "The Code Smiths" with 5 pre-configured members (Aadi, Priya, Rahul, Rohan, Sneha) and realistic history for instant testing. |
+## Tech Stack
 
----
+- **Frontend:** React, Vite, Tailwind CSS v4, React Router, Recharts
+- **Backend:** Node.js, Express, MongoDB with Mongoose, JWT in HTTP-only cookies, Google Auth Library, node-cron
+- **Platform data:** LeetCode (unofficial GraphQL, cached), Codeforces API, GitHub API
 
-## 🛠️ Architecture & Tech Stack
+## Project Structure
 
-- **Frontend**: React 19, Vite 8, Tailwind CSS v4, Lucide React, Recharts, Socket.io-client, Canvas-Confetti.
-- **Backend**: Node.js, Express, MongoDB with Mongoose, Socket.io, Node-Cron, JWT, Google Auth Library, ICS.
-- **Development**: Concurrently, ESLint 9, Oxlint.
-
----
-
-## 🚀 Getting Started
-
-### 1. Install Dependencies
-```bash
-npm run install:all
+```
+codingsquad/
+  client/   React + Vite frontend
+  server/   Express + MongoDB backend
 ```
 
-### 2. Configure Environment Variables
-- `server/.env`:
-  ```env
-  PORT=5000
-  NODE_ENV=development
-  CLIENT_URL=http://localhost:5173
-  MONGODB_URI=mongodb://127.0.0.1:27017/coding-squad
-  JWT_SECRET=dev_jwt_secret_coding_squad_xyz987654321
-  GOOGLE_CLIENT_ID=placeholder_for_google_client_id
-  GOOGLE_CLIENT_SECRET=placeholder_for_google_client_secret
-  ```
-- `client/.env`:
-  ```env
-  VITE_API_URL=http://localhost:5000/api
-  VITE_GOOGLE_CLIENT_ID=placeholder_google_client_id
-  ```
+## Getting Started
 
-### 3. Seed Realistic Demo Data (Recommended)
-Populate 5 squad members, LeetCode rating curves, today's POTD, upcoming contests, doubts, meetings, and leaderboard scores:
-```bash
-npm run seed
+### Prerequisites
+
+- Node.js 18 or newer
+- A MongoDB database (MongoDB Atlas free cluster or a local MongoDB)
+- A Google Cloud project with an OAuth client ID and secret
+
+### 1. Clone the repository
+
+```
+git clone https://github.com/adityadeshwal2529/codingsquad.git
+cd codingsquad
 ```
 
-### 4. Run Development Servers
-```bash
+### 2. Backend
+
+```
+cd server
+npm install
+```
+
+Create `server/.env`:
+
+```
+PORT=5000
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=a_long_random_secret
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+```
+
+Start the server:
+
+```
 npm run dev
 ```
-- Frontend: `http://localhost:5173`
-- Backend API: `http://localhost:5000`
-- API Health Status: `http://localhost:5000/api/health`
 
-### 5. Run Linting
-```bash
+The API runs at `http://localhost:5000` and the health check is at `http://localhost:5000/api/health`.
+
+### 3. Frontend
+
+Open a second terminal:
+
+```
+cd client
+npm install
+```
+
+Create `client/.env`:
+
+```
+VITE_API_URL=http://localhost:5000/api
+VITE_GOOGLE_CLIENT_ID=your_google_client_id
+```
+
+Start the app:
+
+```
+npm run dev
+```
+
+The app runs at `http://localhost:5173`.
+
+### 4. Tests and linting
+
+```
+cd server
+npm test
+```
+
+```
+cd client
 npm run lint
 ```
+
+## Notes
+
+- All weekly boundaries use IST, and the week closes on Sunday night.
+- LeetCode has no official public API, so its data is fetched through a service layer, cached in the database and refreshed by a background job.
+- Never commit `.env` files. Keep all secrets in environment variables.
+
+## Author
+
+Aditya Deshwal
