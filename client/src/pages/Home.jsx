@@ -3,7 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 
 const features = [
-  ["Team dashboard", "See everyone’s solved count, rating and streak side by side.", "/screens/dashboard.png"],
+  ["Dashboard", "See everyone’s solved count, rating and streak side by side.", "/screens/dashboard.png"],
   ["Contest post-mortems", "After each contest, see who got stuck where and why.", "/screens/contests.png"],
   ["Spoiler-safe POTD", "Solve first, then read how your friends approached it.", "/screens/potd.png"],
   ["Doubts and leaderboard", "Ask the right teammate and see who helps the most.", "/screens/leaderboard.png"],
@@ -61,7 +61,7 @@ function ThemeIcon({ dark }) {
 
 function Shot({ src, alt }) {
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-indigo-50">
+    <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-slate-200 bg-indigo-50 dark:border-slate-800">
       <span className="absolute inset-0 grid place-items-center text-indigo-700 dark:text-indigo-600">
         {alt}
       </span>
@@ -131,7 +131,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="w-full flex-[1.3]">
-            <Shot src="/screens/dashboard.png" alt="Dashboard preview" />
+            <Shot src="/screens/team-dashboard.png" alt="Team dashboard preview" />
           </div>
         </header>
 
